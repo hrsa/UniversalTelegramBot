@@ -5,6 +5,7 @@ fastapi
 uvicorn
 aiogram
 sqlalchemy
+greenlet
 asyncpg
 redis
 alembic

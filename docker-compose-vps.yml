@@ -1,0 +1,44 @@
+networks:
+  utb_proxy:
+    external: true
+
+volumes:
+  postgres_data:
+  db_backups:
+
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: postgres.dockerfile
+    container_name: utb-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - "postgres_data:/var/lib/postgresql/data"
+      - "db_backups:/backups"
+    restart: unless-stopped
+
+  redis:
+    image: redis:8.2-alpine
+    container_name: utb-redis
+    restart: unless-stopped
+
+  bot:
+    container_name: utb-bot
+    build:
+      dockerfile: bot.dockerfile
+      target: prod
+    env_file:
+      - .env
+    volumes:
+      - "db_backups:/app/backups"
+    networks:
+      - default
+      - utb_proxy
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis

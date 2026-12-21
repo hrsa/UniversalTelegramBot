@@ -1,0 +1,10 @@
+.git
+.venv
+.idea
+.junie
+.env
+**/__pycache__
+**/*.pyc
+logs
+backups
+terraform

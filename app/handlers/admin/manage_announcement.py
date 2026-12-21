@@ -111,7 +111,7 @@ async def add_button_name(message: Message, state: FSMContext):
     await delete_messages_safely(message.chat.id, [message_id, message.message_id])
 
     if len(message.text) > 64:
-        title_is_too_long_text = await t_for(key="admin_interactions.create_announcement.payment.title_too_long",
+        title_is_too_long_text = await t_for(key="admin_interactions.create_announcement.title_too_long",
                                              user_id=message.from_user.id)
         reply = await bot.send_message(chat_id=message.chat.id, text=title_is_too_long_text)
     else:
@@ -218,7 +218,7 @@ async def modify_button_name(message: Message, state: FSMContext):
     await delete_messages_safely(message.chat.id, [message_id, message.message_id])
 
     if len(message.text) > 64:
-        title_is_too_long_text = await t_for(key="admin_interactions.create_announcement.payment.title_too_long",
+        title_is_too_long_text = await t_for(key="admin_interactions.create_announcement.title_too_long",
                                              user_id=message.from_user.id)
         reply = await bot.send_message(chat_id=message.chat.id, text=title_is_too_long_text)
     else:

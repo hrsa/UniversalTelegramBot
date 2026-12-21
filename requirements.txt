@@ -10,7 +10,6 @@ redis
 alembic
 pydantic-settings
 loguru
-stripe
 boto3
 i18nice[YAML]
 pyyaml

@@ -10,8 +10,6 @@ class Settings(BaseSettings):
     ENV: str
     BOT_TOKEN: str
     ADMIN_TELEGRAM_ID: int
-    STRIPE_API_KEY: str
-    STRIPE_SIGNING_SECRET: str
     WEBHOOK_URL: str
     WEBHOOK_SECRET: str
     DOMAIN: str

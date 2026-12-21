@@ -86,8 +86,8 @@ en:
       expires_on: "Announcement expires on: <b>%{expires_on}</b>"
       enter_new_expiration_date: "Please enter a new expiration date in format <b>YYYY/MM/DD</b>."
       expiration_date_modified: "Expiration date modified successfully!"
-      announcement_pinned: "Announcement pinned successfully!"
-      announcement_unpinned: "Announcement unpinned successfully!"
+      pinned: "Announcement pinned successfully!"
+      unpinned: "Announcement unpinned successfully!"
       modify_participants_limit_dialogue: | 
         Current maximum number of participants: <b>%{current_limit}</b>.
         Please enter a new maximum number of participants.

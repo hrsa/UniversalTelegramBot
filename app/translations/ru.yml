@@ -86,8 +86,8 @@ ru:
       expires_on: "Срок действия объявления: <b>%{expires_on}</b>"
       enter_new_expiration_date: "Пожалуйста, введи новую дату окончания в формате <b>YYYY/MM/DD</b>."
       expiration_date_modified: "Дата окончания успешно изменена!"
-      announcement_pinned: "Объявление закреплено!"
-      announcement_unpinned: "Объявление откреплено!"
+      pinned: "Объявление закреплено!"
+      unpinned: "Объявление откреплено!"
       modify_participants_limit_dialogue: | 
         Максимальное количество участников сейчас: <b>%{current_limit}</b>.
         Пожалуйста, введите новое максимальное количество участников.

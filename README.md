@@ -39,12 +39,12 @@ ssh -i ~/.ssh/icemelter root@icemelter.app 'docker logs -f utb-bot'
 1. Point a DNS A record for the bot hostname at the VPS IP.
 2. On the VPS, create the shared Docker network: `docker network create utb_proxy`.
 3. Copy the repository to `/opt/utb` and create `/opt/utb/.env`: copy your local `.env`, set `ENV=production` and `DOMAIN` to the public hostname. Keep `POSTGRES_HOST=postgres` and `REDIS_HOST=redis`, these are the compose service names.
-4. Make the reverse proxy route the hostname to the bot. On the icemelter VPS this lives in the ice-breaker repo (`docker/nginx-prod.conf`): a server block for the subdomain that proxies to `http://utb-bot:8081`, plus a TLS certificate that covers the subdomain. The bot container joins the external `utb_proxy` network so nginx can resolve it.
+4. Make the reverse proxy route the hostname to the bot. On the icemelter VPS this lives in the ice-breaker repo (`docker/Caddyfile`): a site block for the subdomain that proxies to `http://utb-bot:8081`. Caddy manages the TLS certificate for the subdomain itself. The bot container joins the external `utb_proxy` network so Caddy can resolve it.
 5. Run `bash scripts/deploy-vps.sh`.
 6. Restore the database if you have a dump: `gunzip -c dump.sql.gz | docker exec -i utb-postgres psql -U <user> -d <db>`.
 7. The bot sets the Telegram webhook to the new hostname on startup. Send it a test message to confirm delivery.
 
-The nginx route only needs changes if the hostname, the container name, or the port changes. Regular bot deploys never touch the ice-breaker repo.
+The proxy route only needs changes if the hostname, the container name, or the port changes. Regular bot deploys never touch the ice-breaker repo.
 
 ## Backups
 
